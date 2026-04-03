@@ -9,7 +9,8 @@ import {
 import type { SelectChangeEvent } from '@mui/material';
 import {
   Add as AddIcon, Send as SendIcon,
-  Close as CloseIcon, Description as DescriptionIcon, MoreVert as MoreVertIcon
+  Close as CloseIcon, Description as DescriptionIcon, MoreVert as MoreVertIcon,
+  Search as SearchIcon, HelpOutline as HelpOutlineIcon
 } from '@mui/icons-material';
 
 const m3Theme = createTheme({
@@ -244,20 +245,38 @@ export default function App() {
         <Box sx={{ width: '100%', height: '100vh', display: 'flex', flexDirection: 'column' }}>
           
           {/* Top Header */}
-          <Box sx={{ display: 'flex', alignItems: 'center', px: 3, py: 2 }}>
-            <Box sx={{ bgcolor: '#4285f4', borderRadius: '50%', p: 1, mr: 2, display: 'flex' }}>
-              <DescriptionIcon sx={{ color: 'white', fontSize: 20 }} />
+          <Box sx={{ height: 64, px: 3, borderBottom: '1px solid #e0e4e8', bgcolor: '#ffffff', display: 'flex', alignItems: 'center' }}>
+            {/* Left: Logo & Workspace */}
+            <Box sx={{ display: 'flex', alignItems: 'center', width: 280, flexShrink: 0 }}>
+              <Box sx={{ bgcolor: '#0A56D0', borderRadius: '50%', p: 0.5, mr: 1.5, display: 'flex' }}>
+                <DescriptionIcon sx={{ color: 'white', fontSize: 18 }} />
+              </Box>
+              <Typography variant='subtitle1' sx={{ fontWeight: 600 }}>
+                SpecGPT <Typography component="span" variant="body2" sx={{ color: 'text.secondary', ml: 1 }}>NSW Planning</Typography>
+              </Typography>
             </Box>
-            <Typography variant='h6' sx={{ flexGrow: 1, fontWeight: 500 }}>
-              SpecGPT Workspace: NSW Planning
-            </Typography>
+
+            {/* Center: Search Hint */}
+            <Box sx={{ flexGrow: 1, display: 'flex', justifyContent: 'center' }}>
+              <Box sx={{ bgcolor: '#f0f4f9', px: 2, py: 0.75, borderRadius: 16, display: 'flex', alignItems: 'center', width: 400, color: 'text.secondary', fontSize: '0.875rem' }}>
+                <SearchIcon sx={{ fontSize: 18, mr: 1 }} />
+                Global search (Scope: NSW Planning)...
+              </Box>
+            </Box>
+
+            {/* Right: Help */}
+            <Box sx={{ width: 376, display: 'flex', justifyContent: 'flex-end', flexShrink: 0 }}>
+              <IconButton size="small">
+                <HelpOutlineIcon />
+              </IconButton>
+            </Box>
           </Box>
 
-          {/* Main Content Area */}
-          <Box sx={{ display: 'flex', flexGrow: 1, overflow: 'hidden', gap: 2, px: 0, pb: 0, mt: 0 }}>
+          {/* Main Content Area: 3-Column Split View */}
+          <Box sx={{ display: 'flex', flexGrow: 1, overflow: 'hidden', gap: 2, p: 2 }}>
 
             {/* Left Panel: Sources */}
-            <Card sx={{ flex: '1 1 467px', minWidth: 300, display: 'flex', flexDirection: 'column' }}>
+            <Card sx={{ width: 304, flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
               <Box sx={{ p: 3, pb: 1 }}>
                 <Typography variant='h6' fontWeight={500} gutterBottom>Sources</Typography>
                 
@@ -356,10 +375,13 @@ export default function App() {
             </Card>
 
             {/* Center Panel: Chat */}
-            <Card sx={{ flex: '1.92 1 897px', minWidth: 400, display: 'flex', flexDirection: 'column' }}>
+            <Card sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', minWidth: 400 }}>
               <Box sx={{ p: 4, pb: 2, display: 'flex', flexDirection: 'column' }}>
                 <Typography variant="h4" fontWeight={400} gutterBottom>
                   Draft Workspace
+                </Typography>
+                <Typography variant="subtitle1" color="text.secondary" sx={{ mb: 1 }}>
+                  "Evidence-first answers with traceable citations. Every claim links back to the source."
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
                   {selectedDocs.length} sources active
@@ -475,8 +497,8 @@ export default function App() {
               </Box>
             </Card>
 
-            {/* Right Panel: Studio / Inspector */}
-            <Card sx={{ flex: '1 1 467px', minWidth: 300, display: 'flex', flexDirection: 'column' }}>
+            {/* Right Panel: Evidence & Controls */}
+            <Card sx={{ width: 400, flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
               <Tabs value={inspectorTab} onChange={(_, v) => setInspectorTab(v)} variant='fullWidth' sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <Tab label='Evidence' sx={{ textTransform: 'none', fontWeight: 600 }} />
                 <Tab label='Prompt' sx={{ textTransform: 'none', fontWeight: 600 }} />
